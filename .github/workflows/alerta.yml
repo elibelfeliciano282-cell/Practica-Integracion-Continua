@@ -1,0 +1,23 @@
+name: Notificacion CI
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  prueba:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Ejecutar Hola Mundo
+        run: node app.js
+
+      - name: Enviar alerta ntfy
+        run: |
+          curl -d "Nuevo codigo enviado a main" https://ntfy.sh/devops-itla
